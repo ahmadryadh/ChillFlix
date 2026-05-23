@@ -47,6 +47,7 @@ model Content {
   description     String
   releaseYear     Int
   rating          String         // e.g., "PG-13", "TV-MA"
+  ratingScore     Float?         // Rating score out of 10 (e.g. 8.4)
   thumbnailUrl    String         // Card preview image
   backdropUrl     String         // Large banner image
   videoUrl        String?        // Present if movie, null if TV Show

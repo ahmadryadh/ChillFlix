@@ -18,15 +18,19 @@ async function main() {
   await prisma.profile.deleteMany({});
   await prisma.user.deleteMany({});
 
-  // 2. Seed Genres
+  // 2. Seed Genres from message.txt
   console.log('🎭 Seeding genres...');
   const genresData = [
-    { name: 'Action', slug: 'action' },
-    { name: 'Comedy', slug: 'comedy' },
-    { name: 'Drama', slug: 'drama' },
-    { name: 'Sci-Fi', slug: 'sci-fi' },
-    { name: 'Thriller', slug: 'thriller' },
-    { name: 'Horror', slug: 'horror' },
+    { name: 'Aksi', slug: 'aksi' },
+    { name: 'Horor', slug: 'horor' },
+    { name: 'Romantis', slug: 'romantis' },
+    { name: 'Sci-Fi', slug: 'scifi' },
+    { name: 'Petualangan', slug: 'petualangan' },
+    { name: 'Komedi', slug: 'komedi' },
+    { name: 'Misteri', slug: 'misteri' },
+    { name: 'Musikal', slug: 'musikal' },
+    { name: 'Kriminal', slug: 'kriminal' },
+    { name: 'Fantasi', slug: 'fantasi' },
   ];
 
   const genres: Record<string, any> = {};
@@ -34,45 +38,298 @@ async function main() {
     genres[g.slug] = await prisma.genre.create({ data: g });
   }
 
-  // 3. Seed Movies (Content where isSeries = false)
+  // 3. Seed Movies from mockup (18 movies + 4 FYC premium films)
   console.log('🎬 Seeding movies...');
   
   const moviesData = [
+    // --- 18 Mockup Browse Movies ---
     {
-      title: 'Sintel',
-      description: 'A lonely young woman named Sintel befriends a baby dragon, but when it is snatched by an adult dragon, she embarks on a dangerous quest to find her companion.',
-      releaseYear: 2010,
+      title: 'The Last Take',
+      description: 'Pertarungan sengit di balik layar sebuah film aksi yang penuh intrik dan baku tembak nyata.',
+      releaseYear: 2025,
       rating: 'PG-13',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&auto=format&fit=crop&q=80',
-      backdropUrl: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80',
+      thumbnailUrl: 'https://images.pexels.com/photos/1117132/pexels-photo-1117132.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/1117132/pexels-photo-1117132.jpeg?auto=compress&cs=tinysrgb&w=1200',
       videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
-      durationSeconds: 888, // 14:48
+      durationSeconds: 888,
       isSeries: false,
-      genreSlugs: ['sci-fi', 'drama', 'action'],
+      ratingScore: 8.4,
+      genreSlugs: ['aksi'],
     },
     {
-      title: 'Big Buck Bunny',
-      description: 'A large and lovable rabbit deals with three mischievous rodents who bully the local forest creatures and ruin his beautiful day.',
-      releaseYear: 2008,
-      rating: 'G',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=80',
-      backdropUrl: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200&auto=format&fit=crop&q=80',
-      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-      durationSeconds: 596, // 9:56
-      isSeries: false,
-      genreSlugs: ['comedy'],
-    },
-    {
-      title: 'Tears of Steel',
-      description: 'Set in a dystopian future, a group of scientists attempts to prevent a giant robot invasion by altering memories from a failed romance decades earlier.',
-      releaseYear: 2012,
-      rating: 'PG-13',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=500&auto=format&fit=crop&q=80',
-      backdropUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1200&auto=format&fit=crop&q=80',
+      title: 'Hutan Kesunyian',
+      description: 'Sekelompok petualang terjebak di tengah kabut abadi hutan angker yang menyimpan rahasia kelam.',
+      releaseYear: 2024,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/3772353/pexels-photo-3772353.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/3772353/pexels-photo-3772353.jpeg?auto=compress&cs=tinysrgb&w=1200',
       videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
-      durationSeconds: 734, // 12:14
+      durationSeconds: 734,
       isSeries: false,
-      genreSlugs: ['sci-fi', 'action', 'thriller'],
+      ratingScore: 7.8,
+      genreSlugs: ['horor'],
+    },
+    {
+      title: 'Cinta di Ujung Senja',
+      description: 'Kisah romansa manis sepasang kekasih yang harus bertahan di tengah perbedaan dan ujian waktu.',
+      releaseYear: 2025,
+      rating: 'PG',
+      thumbnailUrl: 'https://images.pexels.com/photos/1024960/pexels-photo-1024960.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/1024960/pexels-photo-1024960.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      durationSeconds: 596,
+      isSeries: false,
+      ratingScore: 8.1,
+      genreSlugs: ['romantis'],
+    },
+    {
+      title: 'Neon City 2077',
+      description: 'Di kota megapolis masa depan, seorang hacker menembus server rahasia yang mengancam umat manusia.',
+      releaseYear: 2026,
+      rating: 'PG-13',
+      thumbnailUrl: 'https://images.pexels.com/photos/3075993/pexels-photo-3075993.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/3075993/pexels-photo-3075993.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      durationSeconds: 888,
+      isSeries: false,
+      ratingScore: 9.0,
+      genreSlugs: ['scifi'],
+    },
+    {
+      title: 'Puncak Terakhir',
+      description: 'Perjuangan dramatis para pendaki menghadapi badai ekstrem demi menaklukkan puncak gunung tertinggi.',
+      releaseYear: 2024,
+      rating: 'PG',
+      thumbnailUrl: 'https://images.pexels.com/photos/1278540/pexels-photo-1278540.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/1278540/pexels-photo-1278540.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      durationSeconds: 734,
+      isSeries: false,
+      ratingScore: 8.6,
+      genreSlugs: ['petualangan'],
+    },
+    {
+      title: 'Ketawa Sampai Pagi',
+      description: 'Kumpulan cerita komedi segar tentang persahabatan absurd yang mengocok perut tiada henti.',
+      releaseYear: 2025,
+      rating: 'G',
+      thumbnailUrl: 'https://images.pexels.com/photos/2346701/pexels-photo-2346701.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/2346701/pexels-photo-2346701.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      durationSeconds: 596,
+      isSeries: false,
+      ratingScore: 7.5,
+      genreSlugs: ['komedi'],
+    },
+    {
+      title: 'Detektif Bayangan',
+      description: 'Seorang detektif veteran melacak pembunuh berantai misterius yang bergerak seperti bayangan.',
+      releaseYear: 2024,
+      rating: 'PG-13',
+      thumbnailUrl: 'https://images.pexels.com/photos/7299454/pexels-photo-7299454.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/7299454/pexels-photo-7299454.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      durationSeconds: 888,
+      isSeries: false,
+      ratingScore: 8.9,
+      genreSlugs: ['misteri'],
+    },
+    {
+      title: 'Misi Terakhir',
+      description: 'Operasi militer berbahaya di wilayah konflik bersenjata demi menyelamatkan sandera penting.',
+      releaseYear: 2026,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/23384428/pexels-photo-23384428.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/23384428/pexels-photo-23384428.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      durationSeconds: 734,
+      isSeries: false,
+      ratingScore: 8.2,
+      genreSlugs: ['aksi'],
+    },
+    {
+      title: 'Sprint',
+      description: 'Perjalanan penuh inspirasi seorang pelari amatir menembus batas menuju olimpiade.',
+      releaseYear: 2025,
+      rating: 'G',
+      thumbnailUrl: 'https://images.pexels.com/photos/26597326/pexels-photo-26597326.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/26597326/pexels-photo-26597326.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      durationSeconds: 596,
+      isSeries: false,
+      ratingScore: 7.9,
+      genreSlugs: ['petualangan'],
+    },
+    {
+      title: 'Ruang Gelap',
+      description: 'Teror supranatural yang dialami sebuah keluarga setelah menempati rumah tua berhantu.',
+      releaseYear: 2024,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/5385543/pexels-photo-5385543.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/5385543/pexels-photo-5385543.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      durationSeconds: 888,
+      isSeries: false,
+      ratingScore: 8.0,
+      genreSlugs: ['horor'],
+    },
+    {
+      title: 'Panggung Mimpi',
+      description: 'Seorang gadis desa berbakat berjuang merintis karir sebagai diva musikal di kota besar.',
+      releaseYear: 2025,
+      rating: 'PG',
+      thumbnailUrl: 'https://images.pexels.com/photos/167605/pexels-photo-167605.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/167605/pexels-photo-167605.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      durationSeconds: 734,
+      isSeries: false,
+      ratingScore: 8.3,
+      genreSlugs: ['musikal'],
+    },
+    {
+      title: 'Kota Tanpa Hukum',
+      description: 'Perebutan kekuasaan antar kartel kriminal di jalanan kota metropolitan yang kacau.',
+      releaseYear: 2026,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/12727656/pexels-photo-12727656.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/12727656/pexels-photo-12727656.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      durationSeconds: 888,
+      isSeries: false,
+      ratingScore: 8.7,
+      genreSlugs: ['kriminal'],
+    },
+    {
+      title: 'Zombie Apocalypse',
+      description: 'Wabah virus misterius mengubah kota menjadi sarang mayat hidup yang menyerang manusia.',
+      releaseYear: 2024,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/5435551/pexels-photo-5435551.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/5435551/pexels-photo-5435551.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      durationSeconds: 596,
+      isSeries: false,
+      ratingScore: 7.2,
+      genreSlugs: ['horor'],
+    },
+    {
+      title: 'Koboi Senja',
+      description: 'Petualangan koboi legendaris mengarungi padang pasir demi menuntut balas kematian sahabatnya.',
+      releaseYear: 2023,
+      rating: 'PG-13',
+      thumbnailUrl: 'https://images.pexels.com/photos/33189000/pexels-photo-33189000.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/33189000/pexels-photo-33189000.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      durationSeconds: 734,
+      isSeries: false,
+      ratingScore: 8.5,
+      genreSlugs: ['petualangan'],
+    },
+    {
+      title: 'Agen Rahasia',
+      description: 'Misi intelijen global mengungkap konspirasi internasional yang disamarkan.',
+      releaseYear: 2025,
+      rating: 'PG-13',
+      thumbnailUrl: 'https://images.pexels.com/photos/24425381/pexels-photo-24425381.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/24425381/pexels-photo-24425381.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      durationSeconds: 888,
+      isSeries: false,
+      ratingScore: 8.8,
+      genreSlugs: ['aksi'],
+    },
+    {
+      title: 'Ring of Fire',
+      description: 'Dua petarung bayaran bertemu di arena tarung bebas bawah tanah demi memperebutkan sabuk juara.',
+      releaseYear: 2024,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/4761613/pexels-photo-4761613.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/4761613/pexels-photo-4761613.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      durationSeconds: 734,
+      isSeries: false,
+      ratingScore: 7.6,
+      genreSlugs: ['aksi'],
+    },
+    {
+      title: 'Rumah Angker',
+      description: 'Sebuah mansion bergaya Victorian yang kosong puluhan tahun menyimpan kutukan mistis.',
+      releaseYear: 2023,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/36938779/pexels-photo-36938779.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/36938779/pexels-photo-36938779.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      durationSeconds: 596,
+      isSeries: false,
+      ratingScore: 7.4,
+      genreSlugs: ['horor'],
+    },
+    {
+      title: 'Jalan Pulang',
+      description: 'Dua sahabat lama bertemu kembali dalam perjalanan darat yang membuka lembaran cinta lama.',
+      releaseYear: 2025,
+      rating: 'G',
+      thumbnailUrl: 'https://images.pexels.com/photos/36378106/pexels-photo-36378106.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/36378106/pexels-photo-36378106.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      durationSeconds: 888,
+      isSeries: false,
+      ratingScore: 8.0,
+      genreSlugs: ['romantis'],
+    },
+
+    // --- 4 Premium FYC Movies ---
+    {
+      title: 'Kerajaan Naga',
+      description: 'Kisah epik pertempuran para ksatria mempertahankan takhta kerajaan dari semburan api naga raksasa.',
+      releaseYear: 2026,
+      rating: 'PG-13',
+      thumbnailUrl: 'https://images.pexels.com/photos/14746161/pexels-photo-14746161.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/14746161/pexels-photo-14746161.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      durationSeconds: 734,
+      isSeries: false,
+      ratingScore: 9.2,
+      genreSlugs: ['fantasi'],
+    },
+    {
+      title: 'Odyssey Luar Angkasa',
+      description: 'Ekspedisi sains luar angkasa menembus galaksi baru untuk menemukan planet baru pengganti bumi.',
+      releaseYear: 2025,
+      rating: 'PG',
+      thumbnailUrl: 'https://images.pexels.com/photos/2166/flight-sky-earth-space.jpg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/2166/flight-sky-earth-space.jpg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+      durationSeconds: 888,
+      isSeries: false,
+      ratingScore: 8.8,
+      genreSlugs: ['scifi'],
+    },
+    {
+      title: 'Samurai Terakhir',
+      description: 'Seorang ksatria legendaris bertarung demi kehormatan kekaisaran di masa transisi modern.',
+      releaseYear: 2025,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/14672272/pexels-photo-14672272.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/14672272/pexels-photo-14672272.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      durationSeconds: 734,
+      isSeries: false,
+      ratingScore: 9.0,
+      genreSlugs: ['aksi'],
+    },
+    {
+      title: 'Pencurian Sempurna',
+      description: 'Rencana perampokan brilian jaringan brankas bank teraman dunia oleh tim spesialis elit.',
+      releaseYear: 2026,
+      rating: 'R',
+      thumbnailUrl: 'https://images.pexels.com/photos/12651886/pexels-photo-12651886.jpeg?auto=compress&cs=tinysrgb&w=800',
+      backdropUrl: 'https://images.pexels.com/photos/12651886/pexels-photo-12651886.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      durationSeconds: 596,
+      isSeries: false,
+      ratingScore: 8.5,
+      genreSlugs: ['kriminal'],
     },
   ];
 
@@ -82,12 +339,14 @@ async function main() {
     
     // Create junction records
     for (const slug of genreSlugs) {
-      await prisma.contentGenre.create({
-        data: {
-          contentId: content.id,
-          genreId: genres[slug].id,
-        },
-      });
+      if (genres[slug]) {
+        await prisma.contentGenre.create({
+          data: {
+            contentId: content.id,
+            genreId: genres[slug].id,
+          },
+        });
+      }
     }
   }
 
@@ -103,7 +362,8 @@ async function main() {
       thumbnailUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=500&auto=format&fit=crop&q=80',
       backdropUrl: 'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1200&auto=format&fit=crop&q=80',
       isSeries: true,
-      genreSlugs: ['sci-fi', 'drama'],
+      ratingScore: 8.7,
+      genreSlugs: ['scifi'],
       seasons: [
         {
           seasonNumber: 1,
@@ -142,7 +402,8 @@ async function main() {
       thumbnailUrl: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=500&auto=format&fit=crop&q=80',
       backdropUrl: 'https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?w=1200&auto=format&fit=crop&q=80',
       isSeries: true,
-      genreSlugs: ['drama'],
+      ratingScore: 8.3,
+      genreSlugs: ['petualangan'],
       seasons: [
         {
           seasonNumber: 1,
@@ -174,12 +435,14 @@ async function main() {
 
     // Link genres
     for (const slug of genreSlugs) {
-      await prisma.contentGenre.create({
-        data: {
-          contentId: content.id,
-          genreId: genres[slug].id,
-        },
-      });
+      if (genres[slug]) {
+        await prisma.contentGenre.create({
+          data: {
+            contentId: content.id,
+            genreId: genres[slug].id,
+          },
+        });
+      }
     }
 
     // Seed Seasons & Episodes

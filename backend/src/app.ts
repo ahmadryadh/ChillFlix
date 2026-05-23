@@ -22,10 +22,16 @@ try {
 
 // Register CORS
 await app.register(cors, {
-  origin: config.frontendUrl,
+  origin: (origin, cb) => {
+    if (!origin || /localhost|127\.0\.0\.1/.test(origin) || origin === config.frontendUrl) {
+      cb(null, true);
+    } else {
+      cb(null, false);
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-profile-id'],
 });
 
 // Register Swagger
