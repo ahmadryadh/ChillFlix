@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chillflix</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(229,9,20,0.3); }
+    .scroll-container { scrollbar-width: none; }
+    .scroll-container::-webkit-scrollbar { display: none; }
+    .hero-overlay { background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp 0.6s ease forwards; }
+    .fade-up-d1 { animation-delay: 0.1s; opacity:0; }
+    .fade-up-d2 { animation-delay: 0.2s; opacity:0; }
+    .fade-up-d3 { animation-delay: 0.3s; opacity:0; }
+    .filter-btn { transition: all 0.2s ease; }
+    .filter-btn.active { background: #e50914; color: #fff; }
+    .page-btn { transition: all 0.2s ease; }
+    .page-btn.active { background: #e50914; color: #fff; }
+    .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .rating-badge { background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen bg-black text-white" style="background: rgb(10, 10, 10);"><!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 px-6 py-4 flex items-center justify-between" style="background:linear-gradient(to bottom,rgba(0,0,0,0.8),transparent);">
+   <h1 data-template-id="nav-logo" class="canva-text text-3xl font-black tracking-tight cursor-pointer" onclick="navigateTo('home')" style="color: rgb(229, 9, 20); font-weight: 900; font-style: normal; font-size: 28px;">CHILLFLIX</h1>
+   <div class="flex items-center gap-6"><span data-template-id="nav-link-1" class="canva-link text-sm cursor-pointer hover:text-red-400 transition-colors" onclick="navigateTo('home')" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Beranda</span> <span data-template-id="nav-link-2" class="canva-link text-sm cursor-pointer hover:text-red-400 transition-colors" onclick="navigateTo('movies')" style="color: rgb(161, 161, 170); font-weight: 400; font-style: normal; font-size: 16px;">Film</span> <span data-template-id="nav-link-3" class="canva-link text-sm cursor-pointer hover:text-red-400 transition-colors" style="color: rgb(161, 161, 170); font-weight: 400; font-style: normal; font-size: 16px;">Serial</span> <span data-template-id="nav-link-4" class="canva-link text-sm cursor-pointer hover:text-red-400 transition-colors" style="color: rgb(161, 161, 170); font-weight: 400; font-style: normal; font-size: 16px;">Daftar Saya</span>
+   </div>
+  </nav><!-- PAGE: HOME -->
+  <div id="page-home">
+   <header class="relative w-full" style="height:calc(80 * min(var(--vh,1vh),1vh));"><img data-template-id="hero-bg" class="canva-image absolute inset-0 w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="A cozy indoor movie theater showing an animated film to a small audience">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-10 flex flex-col justify-center h-full px-8 md:px-16 max-w-2xl">
+     <h2 data-template-id="hero-title" class="canva-text text-4xl md:text-6xl font-black leading-tight fade-up" style="color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 24px;">Tonton &amp; Download Film Favoritmu</h2>
+     <p data-template-id="hero-desc" class="canva-text mt-4 text-gray-300 text-lg fade-up fade-up-d1" style="color: rgb(212, 212, 216); font-weight: 400; font-style: normal; font-size: 16px;">Streaming ribuan film dan serial terbaru kapan saja, di mana saja. Download untuk ditonton offline.</p>
+     <div class="flex gap-3 mt-6 fade-up fade-up-d2"><button data-template-id="hero-btn-play" class="canva-button flex items-center gap-2 px-6 py-3 rounded font-bold text-black hover:opacity-90 transition" style="background: rgb(255, 255, 255); color: rgb(0, 0, 0); font-weight: 700; font-style: normal; font-size: 16px;">Tonton Sekarang</button> <button data-template-id="hero-btn-download" class="canva-button flex items-center gap-2 px-6 py-3 rounded font-bold hover:opacity-90 transition" style="background: rgb(51, 51, 51); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Download</button>
+     </div>
+    </div>
+   </header>
+   <main class="px-6 md:px-12 py-10 space-y-12">
+    <section>
+     <h3 data-template-id="trending-title" class="canva-text text-2xl font-bold mb-4 fade-up fade-up-d3" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">🔥 Sedang Trending</h3>
+     <div class="scroll-container flex gap-4 overflow-x-auto pb-4">
+      <div class="flex-shrink-0 w-56 rounded-lg overflow-hidden card-hover">
+       <img data-template-id="trending-img-1" class="canva-image w-full h-80 object-cover" loading="lazy" src="https://images.pexels.com/photos/104707/pexels-photo-104707.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A lone figure in a foggy, dimly lit alley creates a mysterious noir atmosphere">
+      </div>
+      <div class="flex-shrink-0 w-56 rounded-lg overflow-hidden card-hover">
+       <img data-template-id="trending-img-2" class="canva-image w-full h-80 object-cover" loading="lazy" src="https://images.pexels.com/photos/11592804/pexels-photo-11592804.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A digital surreal landscape featuring pink clouds, hills, and a serene lake">
+      </div>
+      <div class="flex-shrink-0 w-56 rounded-lg overflow-hidden card-hover">
+       <img data-template-id="trending-img-3" class="canva-image w-full h-80 object-cover" loading="lazy" src="https://images.pexels.com/photos/932638/pexels-photo-932638.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Captivating underwater scene with mesmerizing sunlight rays penetrating the deep sea">
+      </div>
+      <div class="flex-shrink-0 w-56 rounded-lg overflow-hidden card-hover">
+       <img data-template-id="trending-img-4" class="canva-image w-full h-80 object-cover" loading="lazy" src="https://images.pexels.com/photos/16563722/pexels-photo-16563722.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Reenactment of a historical battle with soldiers in smoke">
+      </div>
+     </div>
+    </section>
+    <section>
+     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <h3 data-template-id="browse-title" class="canva-text text-2xl font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Jelajahi Film</h3>
+      <div id="filter-bar-home" class="flex flex-wrap gap-2"><button class="filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="all">Semua</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="aksi">Aksi</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="horor">Horor</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="romantis">Romantis</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="scifi">Sci-Fi</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="petualangan">Petualangan</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="komedi">Komedi</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="misteri">Misteri</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="musikal">Musikal</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="kriminal">Kriminal</button>
+      </div>
+     </div>
+     <div id="movie-grid-home" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="aksi">
+       <img data-template-id="movie-img-1" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/1117132/pexels-photo-1117132.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Close-up of film clapperboard in action on set">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-1" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">The Last Take</p><span class="text-xs text-zinc-500">Aksi</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="horor">
+       <img data-template-id="movie-img-2" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/3772353/pexels-photo-3772353.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Empty gloomy pathway in dense fog with dark gray trees">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-2" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Hutan Kesunyian</p><span class="text-xs text-zinc-500">Horor</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="romantis">
+       <img data-template-id="movie-img-3" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/1024960/pexels-photo-1024960.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A romantic couple walks hand in hand on a tropical beach at sunset">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-3" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Cinta di Ujung Senja</p><span class="text-xs text-zinc-500">Romantis</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="scifi">
+       <img data-template-id="movie-img-4" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/3075993/pexels-photo-3075993.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="New York City illuminated skyline under a starry night sky">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-4" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Neon City 2077</p><span class="text-xs text-zinc-500">Sci-Fi</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="petualangan">
+       <img data-template-id="movie-img-5" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/1278540/pexels-photo-1278540.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Majestic mountains under dramatic cloudy sky during dusk">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-5" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Puncak Terakhir</p><span class="text-xs text-zinc-500">Petualangan</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="komedi">
+       <img data-template-id="movie-img-6" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/2346701/pexels-photo-2346701.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Two women laughing and enjoying a sunny day by a vibrant street mural">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-6" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Ketawa Sampai Pagi</p><span class="text-xs text-zinc-500">Komedi</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="misteri">
+       <img data-template-id="movie-img-7" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/7299454/pexels-photo-7299454.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Pensive detective in a cinematic noir setting with fedora and trench coat">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-7" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Detektif Bayangan</p><span class="text-xs text-zinc-500">Misteri</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="aksi">
+       <img data-template-id="movie-img-8" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/23384428/pexels-photo-23384428.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Dramatic silhouette of armed figures in a smoky, dimly lit environment">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-8" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Misi Terakhir</p><span class="text-xs text-zinc-500">Aksi</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="petualangan">
+       <img data-template-id="movie-img-9" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/26597326/pexels-photo-26597326.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Brunette woman running on a blue track in a stadium">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-9" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Sprint</p><span class="text-xs text-zinc-500">Petualangan</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="horor">
+       <img data-template-id="movie-img-10" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/5385543/pexels-photo-5385543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Eerie silhouette of a shadowy figure behind frosted glass">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-10" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Ruang Gelap</p><span class="text-xs text-zinc-500">Horor</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="musikal">
+       <img data-template-id="movie-img-11" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/167605/pexels-photo-167605.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Dynamic live concert with band on stage and lighting effects">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-11" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Panggung Mimpi</p><span class="text-xs text-zinc-500">Musikal</span>
+       </div>
+      </div>
+      <div class="rounded-lg overflow-hidden card-hover" data-genre="kriminal">
+       <img data-template-id="movie-img-12" class="canva-image w-full h-64 object-cover" loading="lazy" src="https://images.pexels.com/photos/12727656/pexels-photo-12727656.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Police cars and officers in an urban street at night">
+       <div class="p-2 bg-zinc-900">
+        <p data-template-id="movie-title-12" class="canva-text text-sm font-medium truncate" style="color: rgb(228, 228, 231); font-weight: 400; font-style: normal; font-size: 16px;">Kota Tanpa Hukum</p><span class="text-xs text-zinc-500">Kriminal</span>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div><!-- PAGE: MOVIES -->
+  <div id="page-movies" class="hidden pt-20">
+   <main class="px-6 md:px-12 py-10 space-y-12"><!-- For Your Choice -->
+    <section>
+     <h3 data-template-id="fyc-title" class="canva-text text-2xl font-bold mb-4" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">🎬 For Your Choice</h3>
+     <div class="scroll-container flex gap-5 overflow-x-auto pb-4">
+      <div class="flex-shrink-0 w-64 rounded-xl overflow-hidden card-hover relative"><img data-template-id="fyc-img-1" class="canva-image w-full h-96 object-cover" loading="lazy" src="https://images.pexels.com/photos/14746161/pexels-photo-14746161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A vivid close-up of a dragon sculpture on a medieval brick castle turret">
+       <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 to-transparent">
+        <p data-template-id="fyc-name-1" class="canva-text font-bold text-white" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Kerajaan Naga</p>
+        <p data-template-id="fyc-genre-1" class="canva-text text-xs text-zinc-400 mt-1" style="color: rgb(161, 161, 170); font-weight: 400; font-style: normal; font-size: 16px;">Fantasi • 2026</p>
+       </div>
+       <div class="absolute top-2 right-2 rating-badge px-2 py-0.5 rounded text-xs font-bold text-yellow-400 flex items-center gap-1">
+        <i data-lucide="star" style="width:12px;height:12px;fill:currentColor;"></i> 9.2
+       </div>
+      </div>
+      <div class="flex-shrink-0 w-64 rounded-xl overflow-hidden card-hover relative"><img data-template-id="fyc-img-2" class="canva-image w-full h-96 object-cover" loading="lazy" src="https://images.pexels.com/photos/2166/flight-sky-earth-space.jpg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A NASA space shuttle launches with fiery liftoff">
+       <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 to-transparent">
+        <p data-template-id="fyc-name-2" class="canva-text font-bold text-white" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Odyssey Luar Angkasa</p>
+        <p data-template-id="fyc-genre-2" class="canva-text text-xs text-zinc-400 mt-1" style="color: rgb(161, 161, 170); font-weight: 400; font-style: normal; font-size: 16px;">Sci-Fi • 2025</p>
+       </div>
+       <div class="absolute top-2 right-2 rating-badge px-2 py-0.5 rounded text-xs font-bold text-yellow-400 flex items-center gap-1">
+        <i data-lucide="star" style="width:12px;height:12px;fill:currentColor;"></i> 8.8
+       </div>
+      </div>
+      <div class="flex-shrink-0 w-64 rounded-xl overflow-hidden card-hover relative"><img data-template-id="fyc-img-3" class="canva-image w-full h-96 object-cover" loading="lazy" src="https://images.pexels.com/photos/14672272/pexels-photo-14672272.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="East Asian man portrays a samurai, holding a katana">
+       <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 to-transparent">
+        <p data-template-id="fyc-name-3" class="canva-text font-bold text-white" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Samurai Terakhir</p>
+        <p data-template-id="fyc-genre-3" class="canva-text text-xs text-zinc-400 mt-1" style="color: rgb(161, 161, 170); font-weight: 400; font-style: normal; font-size: 16px;">Aksi • 2025</p>
+       </div>
+       <div class="absolute top-2 right-2 rating-badge px-2 py-0.5 rounded text-xs font-bold text-yellow-400 flex items-center gap-1">
+        <i data-lucide="star" style="width:12px;height:12px;fill:currentColor;"></i> 9.0
+       </div>
+      </div>
+      <div class="flex-shrink-0 w-64 rounded-xl overflow-hidden card-hover relative"><img data-template-id="fyc-img-4" class="canva-image w-full h-96 object-cover" loading="lazy" src="https://images.pexels.com/photos/12651886/pexels-photo-12651886.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Close-up of a vintage safe door with a brass handle and dark green surface">
+       <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 to-transparent">
+        <p data-template-id="fyc-name-4" class="canva-text font-bold text-white" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Pencurian Sempurna</p>
+        <p data-template-id="fyc-genre-4" class="canva-text text-xs text-zinc-400 mt-1" style="color: rgb(161, 161, 170); font-weight: 400; font-style: normal; font-size: 16px;">Kriminal • 2026</p>
+       </div>
+       <div class="absolute top-2 right-2 rating-badge px-2 py-0.5 rounded text-xs font-bold text-yellow-400 flex items-center gap-1">
+        <i data-lucide="star" style="width:12px;height:12px;fill:currentColor;"></i> 8.5
+       </div>
+      </div>
+     </div>
+    </section><!-- Browse Movies with filter/sort/pagination -->
+    <section>
+     <div class="flex flex-col gap-4 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+       <h3 data-template-id="movies-browse-title" class="canva-text text-2xl font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Semua Film</h3>
+       <div class="flex items-center gap-3"><select id="sort-select" class="bg-zinc-800 text-white text-sm px-3 py-2 rounded-lg border border-zinc-700 focus:outline-none focus:border-red-500"> <option value="default">Urutkan</option> <option value="az">A - Z</option> <option value="za">Z - A</option> <option value="rating-desc">Rating Tertinggi</option> <option value="rating-asc">Rating Terendah</option> <option value="year-desc">Terbaru</option> <option value="year-asc">Terlama</option> </select> <select id="rating-filter" class="bg-zinc-800 text-white text-sm px-3 py-2 rounded-lg border border-zinc-700 focus:outline-none focus:border-red-500"> <option value="all">Semua Rating</option> <option value="9">9+</option> <option value="8">8+</option> <option value="7">7+</option> </select>
+       </div>
+      </div>
+      <div id="filter-bar-movies" class="flex flex-wrap gap-2"><button class="filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="all">Semua</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="aksi">Aksi</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="horor">Horor</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="romantis">Romantis</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="scifi">Sci-Fi</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="petualangan">Petualangan</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="komedi">Komedi</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="misteri">Misteri</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="musikal">Musikal</button> <button class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300" data-category="kriminal">Kriminal</button>
+      </div>
+     </div>
+     <div id="movies-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4"></div><!-- Pagination -->
+     <div id="pagination" class="flex items-center justify-center gap-2 mt-8"></div>
+    </section>
+   </main>
+  </div>
+  <footer data-template-id="footer-section" class="canva-footer px-8 py-10 border-t border-zinc-800" style="background: rgb(10, 10, 10);">
+   <p data-template-id="footer-text" class="canva-text text-center text-sm text-zinc-500" style="color: rgb(113, 113, 122); font-weight: 400; font-style: normal; font-size: 16px;">© 2026 Chillflix. Semua hak dilindungi.</p>
+  </footer>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    lucide.createIcons();
+
+    // Movie data for page 2
+    const allMovies = [
+      { title: "The Last Take", genre: "aksi", rating: 8.4, year: 2025, img: "movie-img-1" },
+      { title: "Hutan Kesunyian", genre: "horor", rating: 7.8, year: 2024, img: "movie-img-2" },
+      { title: "Cinta di Ujung Senja", genre: "romantis", rating: 8.1, year: 2025, img: "movie-img-3" },
+      { title: "Neon City 2077", genre: "scifi", rating: 9.0, year: 2026, img: "movie-img-4" },
+      { title: "Puncak Terakhir", genre: "petualangan", rating: 8.6, year: 2024, img: "movie-img-5" },
+      { title: "Ketawa Sampai Pagi", genre: "komedi", rating: 7.5, year: 2025, img: "movie-img-6" },
+      { title: "Detektif Bayangan", genre: "misteri", rating: 8.9, year: 2024, img: "movie-img-7" },
+      { title: "Misi Terakhir", genre: "aksi", rating: 8.2, year: 2026, img: "movie-img-8" },
+      { title: "Sprint", genre: "petualangan", rating: 7.9, year: 2025, img: "movie-img-9" },
+      { title: "Ruang Gelap", genre: "horor", rating: 8.0, year: 2024, img: "movie-img-10" },
+      { title: "Panggung Mimpi", genre: "musikal", rating: 8.3, year: 2025, img: "movie-img-11" },
+      { title: "Kota Tanpa Hukum", genre: "kriminal", rating: 8.7, year: 2026, img: "movie-img-12" },
+      { title: "Zombie Apocalypse", genre: "horor", rating: 7.2, year: 2024, img: "browse-13" },
+      { title: "Koboi Senja", genre: "petualangan", rating: 8.5, year: 2023, img: "browse-14" },
+      { title: "Agen Rahasia", genre: "aksi", rating: 8.8, year: 2025, img: "browse-15" },
+      { title: "Ring of Fire", genre: "aksi", rating: 7.6, year: 2024, img: "browse-16" },
+      { title: "Rumah Angker", genre: "horor", rating: 7.4, year: 2023, img: "browse-17" },
+      { title: "Jalan Pulang", genre: "romantis", rating: 8.0, year: 2025, img: "browse-18" },
+    ];
+
+    // Image src mapping for dynamically rendered cards
+    const imgSrcMap = {};
+
+    const ITEMS_PER_PAGE = 12;
+    let currentPage = 1;
+    let currentCategory = 'all';
+    let currentSort = 'default';
+    let currentRatingFilter = 'all';
+
+    function getFilteredMovies() {
+      let movies = [...allMovies];
+      if (currentCategory !== 'all') movies = movies.filter(m => m.genre === currentCategory);
+      if (currentRatingFilter !== 'all') movies = movies.filter(m => m.rating >= parseFloat(currentRatingFilter));
+      switch(currentSort) {
+        case 'az': movies.sort((a,b) => a.title.localeCompare(b.title)); break;
+        case 'za': movies.sort((a,b) => b.title.localeCompare(a.title)); break;
+        case 'rating-desc': movies.sort((a,b) => b.rating - a.rating); break;
+        case 'rating-asc': movies.sort((a,b) => a.rating - b.rating); break;
+        case 'year-desc': movies.sort((a,b) => b.year - a.year); break;
+        case 'year-asc': movies.sort((a,b) => a.year - b.year); break;
+      }
+      return movies;
+    }
+
+    function renderMoviesGrid() {
+      const movies = getFilteredMovies();
+      const totalPages = Math.max(1, Math.ceil(movies.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageMovies = movies.slice(start, start + ITEMS_PER_PAGE);
+
+      const grid = document.getElementById('movies-grid');
+      grid.innerHTML = pageMovies.map(m => `
+        <div class="rounded-lg overflow-hidden card-hover relative">
+          <img src="${getImgSrc(m.img)}" class="w-full h-64 object-cover" loading="lazy" alt="${m.title}">
+          <div class="absolute top-2 right-2 rating-badge px-2 py-0.5 rounded text-xs font-bold text-yellow-400 flex items-center gap-1">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            ${m.rating}
+          </div>
+          <div class="p-2 bg-zinc-900">
+            <p class="text-sm font-medium truncate text-zinc-100">${m.title}</p>
+            <div class="flex justify-between items-center mt-0.5">
+              <span class="text-xs text-zinc-500 capitalize">${m.genre}</span>
+              <span class="text-xs text-zinc-600">${m.year}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Pagination
+      const pag = document.getElementById('pagination');
+      if (totalPages <= 1) { pag.innerHTML = ''; return; }
+      let html = `<button class="page-btn px-3 py-1.5 rounded bg-zinc-800 text-sm text-white" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="page-btn px-3 py-1.5 rounded text-sm ${i===currentPage?'active':'bg-zinc-800 text-white'}" onclick="goPage(${i})">${i}</button>`;
+      }
+      html += `<button class="page-btn px-3 py-1.5 rounded bg-zinc-800 text-sm text-white" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
+      pag.innerHTML = html;
+    }
+
+    function getImgSrc(key) {
+      if (imgSrcMap[key]) return imgSrcMap[key];
+      const el = document.querySelector(`[data-template-id="${key}"]`);
+      if (el && el.src) { imgSrcMap[key] = el.src; return el.src; }
+      return '';
+    }
+
+    function goPage(p) { currentPage = p; renderMoviesGrid(); }
+
+    // Navigation
+    function navigateTo(page) {
+      document.getElementById('page-home').classList.toggle('hidden', page !== 'home');
+      document.getElementById('page-movies').classList.toggle('hidden', page !== 'movies');
+      if (page === 'movies') {
+        // Small delay to let SDK apply image srcs
+        setTimeout(() => renderMoviesGrid(), 100);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // Filter for home page
+    document.getElementById('filter-bar-home').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.getElementById('filter-bar-home').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.category;
+      document.querySelectorAll('#movie-grid-home > div').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.genre === cat) ? '' : 'none';
+      });
+    });
+
+    // Filter for movies page
+    document.getElementById('filter-bar-movies').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.getElementById('filter-bar-movies').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.dataset.category;
+      currentPage = 1;
+      renderMoviesGrid();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      currentPage = 1;
+      renderMoviesGrid();
+    });
+
+    document.getElementById('rating-filter').addEventListener('change', (e) => {
+      currentRatingFilter = e.target.value;
+      currentPage = 1;
+      renderMoviesGrid();
+    });
+
+    // Hidden images for browse page 2 extra movies
+  </script><!-- Hidden images to get SDK-applied src for page 2 extra movies -->
+  <div class="hidden" aria-hidden="true"><img data-template-id="browse-13" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/5435551/pexels-photo-5435551.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Three costumed zombies outstretch their hands in a dimly lit abandoned house"> <img data-template-id="browse-14" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/33189000/pexels-photo-33189000.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Silhouette of a cowboy on a rearing horse at sunset"> <img data-template-id="browse-15" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/24425381/pexels-photo-24425381.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Elegant portrait of a man in a suit with a gun, exuding a secret agent vibe"> <img data-template-id="browse-16" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/4761613/pexels-photo-4761613.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A powerful black and white image of boxers sparring with dramatic lighting"> <img data-template-id="browse-17" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/36938779/pexels-photo-36938779.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Eerie Victorian house with weathered facade and tall tower"> <img data-template-id="browse-18" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/36378106/pexels-photo-36378106.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A sleek red car driving on an empty highway at sunset">
+  </div>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0053da00a8a8932',t:'MTc3OTU1MTY4Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>

@@ -1,4 +1,5 @@
 import fastify from 'fastify';
+import cors from '@fastify/cors';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import { config } from './config/index.js';
@@ -6,9 +7,25 @@ import { authRoutes } from './routes/auth.js';
 import { catalogRoutes } from './routes/catalog.js';
 import { watchlistRoutes } from './routes/watchlist.js';
 import { progressRoutes } from './routes/progress.js';
+import { getRedis } from './db/redis.js';
 
 const app = fastify({
   logger: true,
+});
+
+// Connect Redis (non-blocking — errors won't crash the server)
+try {
+  await getRedis().connect();
+} catch {
+  // Redis unavailable at startup — will retry on demand
+}
+
+// Register CORS
+await app.register(cors, {
+  origin: config.frontendUrl,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 });
 
 // Register Swagger
@@ -76,12 +93,20 @@ app.get('/health', {
         properties: {
           status: { type: 'string' },
           timestamp: { type: 'string' },
+          redis: { type: 'string' },
         },
       },
     },
   },
   handler: async (request, reply) => {
-    return { status: 'OK', timestamp: new Date().toISOString() };
+    let redisStatus = 'unavailable';
+    try {
+      await getRedis().ping();
+      redisStatus = 'connected';
+    } catch {
+      redisStatus = 'unavailable';
+    }
+    return { status: 'OK', timestamp: new Date().toISOString(), redis: redisStatus };
   },
 });
 

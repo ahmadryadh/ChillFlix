@@ -1,48 +1,17 @@
 {
-  "name": "ChillFlix",
+  "name": "chillflix",
   "version": "1.0.0",
-  "description": "Premium Netflix-like streaming service API",
-  "type": "module",
-  "main": "dist/server.js",
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
-    "prisma:seed": "tsx prisma/seed.ts"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "private": true,
+  "description": "ChillFlix monorepo — Fastify backend + Next.js frontend",
   "packageManager": "pnpm@10.33.2",
-  "dependencies": {
-    "@fastify/swagger": "^9.7.0",
-    "@fastify/swagger-ui": "^5.2.6",
-    "@prisma/client": "^6.19.3",
-    "bcryptjs": "^3.0.3",
-    "dotenv": "^17.4.2",
-    "fastify": "^5.8.5",
-    "jsonwebtoken": "^9.0.3",
-    "zod": "^4.4.3"
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @chillflix/backend dev\" \"pnpm --filter @chillflix/frontend dev\"",
+    "dev:backend": "pnpm --filter @chillflix/backend dev",
+    "dev:frontend": "pnpm --filter @chillflix/frontend dev",
+    "build": "pnpm --filter @chillflix/backend build && pnpm --filter @chillflix/frontend build",
+    "install:all": "pnpm install"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^3.0.0",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^25.9.1",
-    "prisma": "^6.19.3",
-    "tsx": "^4.22.3",
-    "typescript": "^6.0.3"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@prisma/client",
-      "@prisma/engines",
-      "esbuild",
-      "prisma"
-    ]
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "concurrently": "^9.1.2"
   }
 }
