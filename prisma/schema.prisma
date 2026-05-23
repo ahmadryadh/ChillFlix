@@ -1,0 +1,124 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 1. User Account (Billing, credentials)
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  passwordHash      String
+  subscriptionActive Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  profiles          Profile[]
+}
+
+// 2. Profiles (Up to 5 profiles per User Account)
+model Profile {
+  id            String          @id @default(uuid())
+  name          String
+  avatarUrl     String?
+  isKid         Boolean         @default(false)
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  watchlists    Watchlist[]
+  watchProgress WatchProgress[]
+}
+
+// 3. Genres / Categories
+model Genre {
+  id       String        @id @default(uuid())
+  name     String        @unique
+  slug     String        @unique
+  contents ContentGenre[]
+}
+
+// 4. Movies and TV Shows (Generic Content Container)
+model Content {
+  id              String         @id @default(uuid())
+  title           String
+  description     String
+  releaseYear     Int
+  rating          String         // e.g., "PG-13", "TV-MA"
+  thumbnailUrl    String         // Card preview image
+  backdropUrl     String         // Large banner image
+  videoUrl        String?        // Present if movie, null if TV Show
+  durationSeconds Int?           // Present if movie, null if TV Show
+  isSeries        Boolean        @default(false)
+  genres          ContentGenre[]
+  seasons         Season[]
+  watchlists      Watchlist[]
+  watchProgress   WatchProgress[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+// Junction table for Many-to-Many relationship Content <-> Genre
+model ContentGenre {
+  contentId String
+  genreId   String
+  content   Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  genre     Genre   @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([contentId, genreId])
+}
+
+// 5. Seasons (For TV Shows)
+model Season {
+  id           String    @id @default(uuid())
+  seasonNumber Int
+  title        String?   // e.g., "Season 1"
+  contentId    String
+  content      Content   @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  episodes     Episode[]
+}
+
+// 6. Episodes (For TV Shows)
+model Episode {
+  id              String          @id @default(uuid())
+  episodeNumber   Int
+  title           String
+  description     String
+  videoUrl        String          // Episode playback link
+  durationSeconds Int
+  thumbnailUrl    String?
+  seasonId        String
+  season          Season          @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  watchProgress   WatchProgress[]
+}
+
+// 7. Watchlist (Custom titles added by Profile)
+model Watchlist {
+  id        String   @id @default(uuid())
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  contentId String
+  content   Content  @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([profileId, contentId])
+}
+
+// 8. Watch Progress (Resume playback tracking)
+model WatchProgress {
+  id                String   @id @default(uuid())
+  profileId         String
+  profile           Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  contentId         String   // References Movie or Series Content
+  content           Content  @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  episodeId         String?  // References specific Episode (null if movie)
+  episode           Episode? @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  resumeTimeSeconds Int      // Number of seconds into video
+  isFinished        Boolean  @default(false)
+  updatedAt         DateTime @updatedAt
+
+  @@unique([profileId, contentId, episodeId])
+}
+
